@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5d1AgquqWPnub39xvRbmY+0J8jQDkJ9RhAxybAoZqgo='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>Social Effects Studio One | Social Effects NJ</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ziPYAFkblSHOiY5hWjzWu8YWz757iMHYeNfVp2VYMnA='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>Social Effects Studio One | Social Effects NJ</title>
 <meta name="description" content="Explore how film, television and philanthropy could bring communities together in New Jersey. Start a conversation about a story, a community need or a gift.">
 <meta name="theme-color" content="#050913">
 <link rel="canonical" href="https://socialeffectsnj.com/presentation1/">
@@ -562,7 +562,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #studio .oneRoom .oneIntro{font-size:15px}
 }
 @media(max-height:490px) and (max-width:820px) {
- #studio .oneWelcome .oneSky{display:none}
+ #studio .oneWelcome .oneSky{width:min(45vw,185px)}
  #studio .oneWelcome .oneVisual{margin:0}
  #studio .oneWelcome h1{font-size:38px}
 }
@@ -687,11 +687,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  @keyframes sePlaceArrive{from{transform:scale(.95);opacity:.65}to{transform:scale(1);opacity:1}}
 }
 /* Place, artist and project actions. */
-#studio .toolRowOne{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:466px;gap:6px;margin:11px auto 0}
-#studio .toolRowOne .oneText,#studio .sePlaces .geoMix,#studio .mainSynergy{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:44px;font:500 16px/1.25 Sans,sans-serif;padding:0 3px}
-#studio .toolRowOne .oneText{color:#d1dfed}
-#studio .toolRowOne .launchMix,#studio .sePlaces .geoMix{color:var(--amber);border-radius:30px;border:1px solid #f1c68755;background:#eec4820c;padding-inline:16px}
-#studio .toolRowOne .launchMix:hover,#studio .sePlaces .geoMix:hover{background:#ffca821c}
+#studio .sePlaces .geoMix,#studio .mainSynergy{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:44px;font:500 16px/1.25 Sans,sans-serif;padding:0 3px}
+#studio .sePlaces .geoMix{color:var(--amber);border-radius:30px;border:1px solid #f1c68755;background:#eec4820c;padding-inline:16px}
+#studio .sePlaces .geoMix:hover{background:#ffca821c}
 #studio .sePlaces .geoMix{margin:0 0 12px}
 #studio .publicProfile .lineBtns button.mapLink{color:#d7e5f5;padding-inline:6px}
 #studio .publicProfile .lineBtns button.mainSynergy{color:#101926}
@@ -719,16 +717,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #studio #aiDraftOne{min-height:180px;resize:vertical}
 #studio #sendBriefOne{display:inline-flex;align-items:center;text-decoration:none;color:#101926;padding:10px 20px}
 #studio .publicProfile .aiFine{color:#bacde0;font-size:14px}
-#studio :is(.makersOne,.teamOne,.toolRowOne,.pgHead) :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-@media(min-width:901px){#studio .toolRowOne{margin-left:0}#studio .teamClose .stBtn{display:none}}
+#studio :is(.makersOne,.teamOne,.pgHead) :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media(min-width:901px){#studio .teamClose .stBtn{display:none}}
 @media(max-width:900px){#studio .teamOne{display:block;max-width:620px}#studio .teamRoles{margin-top:24px}}
-@media(max-width:760px){#studio .oneWelcome .oneSky{width:min(86vw,35svh,420px)}#studio .toolRowOne{margin-top:8px}#studio .oneWelcome .oneVisual{margin-bottom:11px}}
 @media(max-width:490px),(min-width:761px) and (max-width:1000px){
- #studio .toolRowOne{gap:4px}#studio .toolRowOne .oneText{font-size:14px;gap:5px;padding-inline:0}#studio .toolRowOne .launchMix{padding-inline:11px}
  #studio .teamOne .lineBtns .stBtn{font-size:14px}#studio .teamOne .lineBtns{gap:6px 9px}}
-@media(max-width:365px),(min-width:761px) and (max-width:835px){#studio .toolRowOne .oneText:not(.launchMix) svg{display:none}#studio .toolRowOne .launchMix{padding-inline:9px}#studio .toolRowOne .oneText{font-size:13.5px}}
-@media(max-width:760px) and (max-height:710px){#studio .oneWelcome .oneSky{width:min(70vw,27svh)}#studio .toolRowOne{margin-top:5px}}
-@media(max-height:490px) and (max-width:760px){#studio .oneWelcome .oneSky{display:block;width:min(45vw,185px)}}
 @media(prefers-reduced-motion:no-preference){#studio .teamPremise,#studio .makersOne{animation:seArrive .3s ease-out both}@keyframes seArrive{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
 
 </style></head><body><canvas id="sky" aria-hidden="true"></canvas><div id="app">
@@ -1009,6 +1002,13 @@ function pr(s,e,t,n,i,a,county="",showCounty,visit,explore=false){
    reduce=media.matches;
    if(frame)cancelAnimationFrame(frame);frame=0;repaint();request()
  }
+ // Keep the globe operable by keyboard and assistive technology without a separate toolbar.
+ const enterGlobe=()=>focus?showCounty?.():visit?.();
+ s.onkeydown=ev=>{
+   if(ev.key!=="Enter"&&ev.key!==" ")return;
+   ev.preventDefault();if(!ev.repeat)enterGlobe()
+ };
+ s.onclick=ev=>{if(ev.detail===0)enterGlobe()};
  s.onpointerdown=ev=>{held=true;lastX=ev.clientX;moved=0;s.setPointerCapture?.(ev.pointerId)};
  s.onpointermove=ev=>{
    if(!held)return;
@@ -1035,6 +1035,7 @@ function pr(s,e,t,n,i,a,county="",showCounty,visit,explore=false){
  media.addEventListener?.("change",motion);
  return ()=>{
    alive=false;observe?.disconnect();if(frame)cancelAnimationFrame(frame);media.removeEventListener?.("change",motion);
+   s.onkeydown=s.onclick=null;
    s.onpointerdown=s.onpointerup=s.onpointermove=s.onpointercancel=null
  }
 }
@@ -1056,7 +1057,7 @@ function activeCountyOne(){
  if(x.mode!=="scout"||!x.term.endsWith(" County"))return "";
  return countyNamesOne.get(x.term.slice(0,-7).toLowerCase())||"";
 }
-const planetOne=()=>'<div class="oneSky"><div class="oneTrack" aria-hidden="true"></div><canvas id="talkEarth" role="img" aria-label="Interactive globe with '+visibleOne().length+' research records. '+(activeCountyOne()?t(x.term)+' highlighted. ':'')+'Tap a country or use Explore map. The dots show the network. Drag to rotate."></canvas></div>';
+const planetOne=()=>'<div class="oneSky"><div class="oneTrack" aria-hidden="true"></div><canvas id="talkEarth" role="button" tabindex="0" aria-label="'+(activeCountyOne()?'Browse '+t(x.term):'Browse countries')+'" aria-description="Interactive globe with '+visibleOne().length+' research records. Dots show the network. Drag to rotate or ask for a place by name."></canvas></div>';
 const sampleOne=[
  ["What if a film set became a home?","A film and its legacy"],
  ["I’m making a family comedy.","A screenplay"],
@@ -1348,7 +1349,7 @@ function ce(){
  '<div class="oneControls"><div id="msg" class="oneMsg" role="status">'+t(b?"Thinking on this device…":U)+'</div><div class="oneComposer">'+
  '<textarea id="say" maxlength="1600" rows="1" enterkeyhint="send" aria-label="Ask Social Effects" aria-description="Type “What can I ask?” for ideas.">'+t(F)+'</textarea>'+
  (micOne?n("mic",voiceIconOne,"oneMic",'aria-label="Dictate a question" title="Dictate a question" aria-pressed="false"'):"")+
- n("say","Ask","oneSend",b?"disabled":"")+'</div><div class="toolRowOne">'+O("geoUS",actionIconOne("map")+"Explore map","oneText")+O("makeTeam",synergyLabelOne(),"oneText launchMix")+O("artists",actionIconOne("artists")+"Artists","oneText")+'</div></div></div>';
+ n("say","Ask","oneSend",b?"disabled":"")+'</div></div></div>';
 }
 // The answer stays in the exchange. Follow-up choices belong to that turn, including after Back.
 function respondOne(raw,answer,choices=[],view=null,edit=false,meta={}){
