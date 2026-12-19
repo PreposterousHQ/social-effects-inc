@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oeGl7IzwkG64p5w1xytVHKTMXxiSuYX//5s2y2hDmd4='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>Social Effects Studio One | Social Effects NJ</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vqsemTyBghFrM7dTbhSh5IGNz6fAguInMwXlRpwQL0g='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>Social Effects Studio One | Social Effects NJ</title>
 <meta name="description" content="Explore how film, television and philanthropy could bring communities together in New Jersey. Start a conversation about a story, a community need or a gift.">
 <meta name="theme-color" content="#050913">
 <link rel="canonical" href="https://socialeffectsnj.com/presentation1/">
@@ -1060,10 +1060,10 @@ function visualOne(){
  }
  const ids=visibleOne();
  if(freshOne())return '<div class="onePlanet">'+planetOne()+'</div>';
- const filtered=x.mode==="scout"||x.mode==="expand";
+ const count=uniqueVisitorsOne(ids.map(id=>m[id])).length;const filtered=x.mode==="scout"||x.mode==="expand";
  const shown=x.mode==="expand"?x.added:ids;
  return '<div class="onePlanet oneResult">'+planetOne()+'<div class="oneCaption">'+
- (ids.length?O("listOne","View "+ids.length.toLocaleString("en-US")+(ids.length===1?" record":" records"),"oneText"):"No matching records")+
+ (ids.length?O("listOne","View "+count.toLocaleString("en-US")+(count===1?" record":" records"),"oneText"):"No matching records")+
  (filtered?' <span>·</span> '+t(x.term.split(" · ").length>1&&/^(Possible pairing|Research matches) · /.test(x.term)?x.term.split(" · ")[0]:x.term):"")+'</div>'+
  (filtered&&shown.length?'<div class="oneNames">'+shown.slice(0,3).map(id=>n("person:"+id,t(X(id)),"onePerson")).join("")+'</div>':"")+
  (activeCountyOne()?'<small>The light marks the county. Dots represent records.</small>':'')+'</div>';
@@ -1194,7 +1194,7 @@ const themesOne=[
  ["Youth & education",/\b(?:youth|teenagers?|teens?|kids|young people|high school|schoolchildren|youth groups?|children|students?)\b/,r=>r.c==="Youth & education"||r.c==="Film education"],
  ["Production studios",/\b(?:(?:film|production|sound|movie|video|tv|television) studios?|sound ?stages?|studios?|production space)\b/,r=>/^(Production studio|Independent film studio|Studio)$/.test(r.c)],
  ["Podcasts",/\bpodcasts?(?:ing)?\b/,r=>/podcast/i.test(r.c+" "+r.n)],
- ["Film festivals",/\b(?:film |movie )?festivals?\b/,r=>/festival/i.test(r.c+" "+r.n)],
+ ["Film festivals",/\b(?:film |movie )?festivals?\b/,r=>/festival/i.test(r.c+" "+r.n)&&!/consulting/i.test(r.c)],
  ["Film training",/\b(?:apprenticeships?|film training|camera skills|film school|film education|film academy|training in film|filmmaking classes)\b/,r=>/Film workforce|Film trades|Film education|Training/.test(r.c)||/^(N08|C34|O07)$/.test(r.i)],
  ["Film production",/\b(?:crews?|producers?|production (?:services|teams?|companies|compan(y|ies)|crews?)|film (?:production|crews?|companies)|production partners?)\b/,r=>/production services|production company|producers|production studio|video production|location scouting/i.test(r.c)],
  ["Arts & culture",/\b(?:arts?|artists?|artwork|culture|galler(?:y|ies)|theaters?|theatres?|music|musicians?)\b/,r=>/^(Arts? |Museum|Cinema|Festival|Exhibition|Community venue)/.test(r.c)],
@@ -1408,7 +1408,7 @@ function sayOne(question,answer,view){
 function searchOne(question,term){
  term=term.replace(/^(?:the |all |a |an )/,"").replace(/\s+(?:please|on the map|in new jersey|in nj|nj|new jersey|for me)$/,"").trim();
  if(!term||term.length>85)return false;
- const [direct,related,roles]=w.match(term),topic=Ya(term,x.topic,0)[0];
+ const [direct,related,roles]=w.match(term).map(ids=>uniqueVisitorsOne(ids.map(id=>m[id]))),topic=Ya(term,x.topic,0)[0];
  const count=direct.length+related.length+roles.length;
  if(!count)return false;
  const item=direct.length===1?"record":"records";
@@ -1621,7 +1621,7 @@ function preparePeopleOne(rows){
     return [town,area+" County"].filter(Boolean).join(", ")
    }
   }
-  return loc.replace(/ (NJ)$/i,", NJ").replace(/^NJ$/,"New Jersey")
+  return loc.replace(/,?\s+(NJ)$/i,", NJ").replace(/^NJ$/,"New Jersey")
  };
  // Both partners in each of these two pairs have a common public source. No automated name matching.
  const contexts={};
